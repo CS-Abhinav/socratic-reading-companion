@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+logs/*.json
+!logs/.gitkeep
+results/
+.pytest_cache/
+.DS_Store
+study/survey.csv
