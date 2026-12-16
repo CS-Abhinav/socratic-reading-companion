@@ -69,5 +69,13 @@ class SessionLog:
         tmp.replace(self.path)  # atomic: a reader never sees a half-written file
 
 
+class NullLog(SessionLog):
+    """Same interface, writes nothing: used for public visitors, whose
+    conversations are not stored."""
+
+    def save(self) -> None:
+        pass
+
+
 def load(path: Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))

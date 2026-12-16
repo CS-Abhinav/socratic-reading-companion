@@ -13,13 +13,14 @@ Study view (?study=1): the Phase 1 study exactly as participants saw it. A
 from __future__ import annotations
 
 import os
+from datetime import date
 
 import streamlit as st
 
 from reader import llm, sources, ui
 from reader.notebook import Mark, build_markdown
 from reader.prompts import CHECK_PREFIX, COMPANION, MODES, READER, STUDY
-from reader.session_log import SessionLog
+from reader.session_log import NullLog, SessionLog
 from reader.texts import BUILTIN, Text, load_builtin
 from reader.verify import check_citation, locate, verification_rate
 
@@ -69,9 +70,39 @@ if state.get("key") != key:
 
 
 def get_log() -> SessionLog:
+    """Study sessions are written to logs/. Public visitors get a NullLog:
+    same interface, nothing stored."""
     if state.log is None:
-        state.log = SessionLog(participant_id=pid, mode=mode, text_id=text.id, model=llm.MODEL)
+        cls = SessionLog if study else NullLog
+        state.log = cls(participant_id=pid, mode=mode, text_id=text.id, model=llm.MODEL)
     return state.log
+
+
+# Limits for the public demo, so one visitor (or a bot) can't run up the API bill.
+# The study view has no limits.
+PUBLIC_TURNS_PER_VISIT = int(os.environ.get("READER_TURNS_PER_VISIT", 20))
+PUBLIC_TURNS_PER_DAY = int(os.environ.get("READER_TURNS_PER_DAY", 300))
+
+
+@st.cache_resource
+def daily_counter() -> dict:
+    """One counter shared by every visitor of this running app."""
+    return {"date": None, "count": 0}
+
+
+def public_limit_reached() -> str | None:
+    """A message for the reader if a limit is hit, else None."""
+    if study:
+        return None
+    counter = daily_counter()
+    if counter["date"] != date.today():
+        counter.update(date=date.today(), count=0)
+    if sum(1 for role, *_ in state.turns if role == "user") >= PUBLIC_TURNS_PER_VISIT:
+        return (f"That's the {PUBLIC_TURNS_PER_VISIT}-message limit for one visit of this demo. "
+                "Download your notes, or run it yourself from the GitHub repo.")
+    if counter["count"] >= PUBLIC_TURNS_PER_DAY:
+        return "The demo has reached today's message limit. Please come back tomorrow."
+    return None
 
 
 # ------------------------------------------------------------------ callbacks
@@ -275,7 +306,13 @@ if right is not None:
 
         placeholder = ("Write a claim about the text, e.g. “Jim is the more selfless of the two”"
                        if checking else "Ask a question or share what you noticed…")
-        prompt = st.chat_input(placeholder)
+        limit_message = public_limit_reached()
+        if limit_message:
+            st.info(limit_message)
+        prompt = st.chat_input(placeholder, disabled=bool(limit_message))
+        if not study:
+            st.caption("This demo doesn't store your conversation. Replies are written by Claude, an AI, "
+                       "and every quote is checked against the text.")
 
         if study and st.button("End session"):
             if state.log:
@@ -294,6 +331,8 @@ if prompt:
         state.pending = None
 
     log = get_log()
+    if not study:
+        daily_counter()["count"] += 1
     state.history.append({"role": "user", "content": content})
     state.turns.append(("user", content, []))
     log.add_user(content)

@@ -73,3 +73,15 @@ def test_verification_rate():
     bad = check_citation(TEXT, "P1", "nope")
     assert verification_rate([ok, ok, bad]) == pytest.approx(2 / 3)
     assert verification_rate([]) is None
+
+
+def test_quotation_mark_style_is_ignored_but_strict_rule_still_counts_it():
+    # The text has “I don’t agree with you,” said ... ; the model wrote single quotes
+    # and dropped the closing mark in the middle.
+    quote = "'I don't agree with you, said their host"
+    assert check_citation(TEXT, "P2", quote).status == VERIFIED
+    assert check_citation(TEXT, "P2", quote, strict=True).status == NOT_FOUND
+
+
+def test_changed_word_still_fails_without_quote_marks():
+    assert check_citation(TEXT, "P2", "I do agree with you").status == NOT_FOUND

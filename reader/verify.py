@@ -4,11 +4,17 @@ For every quote the model cites, check by string match that it really appears
 in the passage it names. Matching is exact after a light normalisation that
 only removes differences a reader would not count as misquoting:
 
-- curly vs. straight quotes and apostrophes, en/em dashes vs. hyphens
+- quotation marks and apostrophes of any style (‘ ’ “ ” ' ") are ignored
+- en/em dashes vs. hyphens
 - runs of whitespace and line breaks
 - letter case
 - underscores (Gutenberg's italics markers, e.g. _a priori_)
-- leading/trailing punctuation and quotation marks around the quote
+- leading/trailing punctuation around the quote
+
+Ignoring quotation marks was added on 16 Dec 2026, after the first citation
+check: 4 of 45 quotes matched the story word for word but used ‘…’ where the
+text has “…”. The original rule only made curly and straight marks equal;
+pass strict=True to use it, so results under both rules can be reported.
 
 Anything else (a changed word, a paraphrase, an ellipsis joining two pieces)
 fails. Outcomes:
@@ -31,16 +37,20 @@ WRONG_PASSAGE = "wrong_passage"
 NOT_FOUND = "not_found"
 UNKNOWN_PASSAGE = "unknown_passage"
 
-_TRANSLATE = str.maketrans({
+_COMMON = {"–": "-", "—": "-", "−": "-", "\u00a0": " ", "_": ""}
+_QUOTE_MARKS = "‘’‚‛“”„'\""
+# Current rule: quotation marks and apostrophes are dropped entirely.
+_TRANSLATE = str.maketrans({**_COMMON, **{q: "" for q in _QUOTE_MARKS}})
+# Original (strict) rule: curly marks become straight ones but still count.
+_TRANSLATE_STRICT = str.maketrans({
+    **_COMMON,
     "‘": "'", "’": "'", "‚": "'", "‛": "'",
     "“": '"', "”": '"', "„": '"',
-    "–": "-", "—": "-", "−": "-",
-    " ": " ", "_": "",
 })
 
 
-def normalise(s: str) -> str:
-    s = s.translate(_TRANSLATE).lower()
+def normalise(s: str, strict: bool = False) -> str:
+    s = s.translate(_TRANSLATE_STRICT if strict else _TRANSLATE).lower()
     s = re.sub(r"\s+", " ", s).strip()
     # Trim punctuation and quote marks at the edges: the model often wraps a
     # quote in quotation marks or ends it with a full stop the passage
@@ -90,20 +100,21 @@ class CheckResult:
         return self.status == VERIFIED
 
 
-def check_citation(text: Text, passage_id: str, quote: str) -> CheckResult:
+def check_citation(text: Text, passage_id: str, quote: str, strict: bool = False) -> CheckResult:
+    """strict=True uses the original rule, where quotation marks must match too."""
     pid = passage_id.strip().upper()
     if not pid.startswith("P"):
         pid = f"P{pid}"
-    q = normalise(quote)
+    q = normalise(quote, strict)
 
     passage = text.passage(pid)
     if passage is None:
         return CheckResult(passage_id, quote, UNKNOWN_PASSAGE)
-    if q and q in normalise(passage.text):
+    if q and q in normalise(passage.text, strict):
         return CheckResult(passage_id, quote, VERIFIED)
     if q:
         for other in text.passages:
-            if q in normalise(other.text):
+            if q in normalise(other.text, strict):
                 return CheckResult(passage_id, quote, WRONG_PASSAGE, found_in=other.id)
     return CheckResult(passage_id, quote, NOT_FOUND)
 

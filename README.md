@@ -35,7 +35,7 @@ text make people read more closely than a plain question-answering chatbot?
 data/texts/*.txt ──► texts.py ──► numbered passages (P1…Pn) ──► shown beside the chat
                                          │
                                          ▼
-reader message ──► prompts.py (system prompt per mode + all passages) ──► llm.py ──► Claude
+reader message ──► prompts.py (system prompt per mode + all passages) ──► llm.py ──► Claude or a local model
                                                                               │
               companion: JSON {segments[label, content, citations[passage_id, quote]], question}
               baseline:  plain text
@@ -50,7 +50,7 @@ reader message ──► prompts.py (system prompt per mode + all passages) ─�
 |---|---|
 | `reader/texts.py` | Load a story, split it into passages. Paragraphs are never cut; short ones merge until a passage has ≥350 characters. |
 | `reader/prompts.py` | The two system prompts and the JSON schema for companion replies. |
-| `reader/llm.py` | One function, `respond()`. Companion mode uses structured outputs so citations arrive as data, not text to scrape. |
+| `reader/llm.py` | One function, `respond()`, with two backends: the Claude API or a local model via Ollama. Companion mode constrains replies to a JSON schema so citations arrive as data, not text to scrape. |
 | `reader/verify.py` | Citation verification (below), and `locate()` to find a reader's quote for highlighting. |
 | `reader/sources.py` | Pasted text, `.txt`, `.docx` (standard library only) and Project Gutenberg. |
 | `reader/notebook.py` | Reader marks and the Markdown notes export. |
@@ -85,12 +85,18 @@ used to verify the model's citations.
 
 ### Citation verification
 
-For each citation `(passage_id, quote)` the quote is normalised (curly/straight quotes, dashes,
-whitespace, case, Gutenberg `_italics_` markers, punctuation at the edges) and must appear as an
-exact substring of the cited passage. Outcomes: `verified`, `wrong_passage` (real quote, wrong
+For each citation `(passage_id, quote)` the quote is normalised (quotation marks and apostrophes
+ignored, dashes, whitespace, case, Gutenberg `_italics_` markers, punctuation at the edges) and must
+appear as an exact substring of the cited passage. Outcomes: `verified`, `wrong_passage` (real quote, wrong
 passage), `not_found` (paraphrase or invention), `unknown_passage`. Ellipses that splice two
 fragments fail on purpose: the prompt asks for contiguous quotes. Each reply shows "n of m citations
 verified", and failures are shown to the reader in red rather than hidden.
+
+The rule changed once. Originally curly and straight quotation marks were treated as equal but still
+had to be present. After the first citation check (below), 4 quotes matched the story word for word
+but used ‘…’ where the text has “…”, or left out a closing mark mid-quote, so quotation marks are now
+ignored. Because this change was made after seeing results, both rates are reported, and
+`check_citation(..., strict=True)` still applies the original rule.
 
 ## Run it
 
@@ -101,13 +107,24 @@ export ANTHROPIC_API_KEY=...        # never committed
 streamlit run app.py
 ```
 
-No key? `READER_FAKE_LLM=1 streamlit run app.py` runs with canned replies (one verified citation,
-one deliberate failure) so you can try the interface.
+**No API credit? Run a free local model** with [Ollama](https://ollama.com). The prompts and JSON
+schema are the same; only the model changes, so results must name the model that produced them.
+
+```bash
+brew install ollama && ollama serve        # in its own terminal
+ollama pull qwen2.5:7b                     # ~4.7 GB, runs on a 16 GB Mac
+READER_BACKEND=ollama streamlit run app.py
+```
+
+No model at all? `READER_FAKE_LLM=1 streamlit run app.py` runs with canned replies (one verified
+citation, one deliberate failure) so you can try the interface. Those replies are fixed, not answers.
 
 | Variable | Default | |
 |---|---|---|
-| `READER_MODEL` | `claude-opus-5-5` | Model ID |
-| `READER_EFFORT` | `low` | Thinking effort; chat turns don't need more |
+| `READER_BACKEND` | `claude` | `claude` or `ollama` |
+| `READER_MODEL` | `claude-opus-5-5` (`qwen2.5:7b` with Ollama) | Model ID |
+| `READER_EFFORT` | `low` | Claude thinking effort; chat turns don't need more |
+| `OLLAMA_URL` | `http://localhost:11434` | Where Ollama listens |
 | `READER_LOG_DIR` | `logs/` | Where session JSON goes |
 
 **Study view:** `http://localhost:8501/?study=1&pid=R03&mode=baseline&text=the_bet` adds a sidebar
@@ -115,9 +132,15 @@ one deliberate failure) so you can try the interface.
 See [study/PROTOCOL.md](study/PROTOCOL.md).
 
 ```bash
-pytest -q                                          # passage splitting, verification, logging
+pytest -q                                  # splitting, verification, logging, app smoke tests
+python scripts/eval_citations.py           # scripted citation check: 40 questions, real API calls
+READER_BACKEND=ollama python scripts/eval_citations.py   # same check on the local model
 python scripts/analyze.py --survey study/survey.csv
 ```
+
+**Public demo limits** (reader view only): 20 messages per visit and 300 per day across all visitors
+(`READER_TURNS_PER_VISIT`, `READER_TURNS_PER_DAY`). Public conversations are not stored; only study
+sessions are logged.
 
 ## Texts
 
@@ -135,13 +158,44 @@ session. After each: 5-question quiz (3 factual, 2 says-vs-interpretation), enga
 messages that refer to the text (a passage ID or 5+ consecutive words from the story), and the
 citation verification rate.
 
-_Results: to come._
+Study materials: [run sheet with consent script and links](study/RUN_SHEET.md),
+quizzes for [The Bet](study/quiz_the_bet.md) and [The Gift of the Magi](study/quiz_gift_of_the_magi.md),
+[answer key](study/answer_key.md).
+
+### Results so far
+
+**Citation check (scripted, not a user study).** 40 reader-style questions I wrote (20 per story:
+factual, "why", right and wrong claims, open starts), each in a fresh companion-mode conversation
+with the frozen study prompt. Run on 16 Dec 2026 with **Qwen 2.5 7B, running locally through Ollama**,
+not Claude: the Claude API needs paid credit. Raw replies:
+[evals/citation_check_2026-12-16_qwen2.5-7b.json](evals/citation_check_2026-12-16_qwen2.5-7b.json).
+
+| | Verified | Rate |
+|---|---|---|
+| Original rule (quotation marks must match) | 32 / 45 | 71.1% |
+| Current rule (quotation marks ignored) | 36 / 45 | 80.0% |
+
+The 9 failures under the current rule:
+
+- **8 wrong passage.** The words are real but the passage number is wrong, usually the passage
+  just before the right one (P19 for P20). This is the model's main weakness.
+- **1 misquote.** "In the *fifth* year the piano was silent": the story says *second*. A changed
+  fact inside quotation marks, which is exactly what verification is for.
+
+No quote was invented outright. 2 of 40 replies cited nothing, and 36 of 49 segments were labelled
+*text says*. Median time per question was about 7 seconds on a 16 GB Apple Silicon Mac.
+The same check on Claude has not been run.
+
+**User study:** not run yet.
 
 ## Limitations
 
 - A small, self-selected sample from one club; results are indicative, not conclusive.
 - "Refers to the text" is a crude proxy for close reading.
 - Verification checks that a quote exists where cited, not that it supports the claim.
+- The citation check uses 40 questions I wrote, one model (Qwen 2.5 7B) and one run; it shows how
+  that model cites, not how readers use the tool.
+- The quotation-mark rule was relaxed after seeing the first results; both rates are reported.
 - Each participant reads each story once, so story difficulty and mode are only separated by
   counterbalancing.
 

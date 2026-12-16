@@ -1,0 +1,942 @@
+{
+  "summary": {
+    "date": "2026-12-16",
+    "model": "qwen2.5:7b",
+    "backend": "ollama",
+    "prompt": "study (frozen)",
+    "questions": 40,
+    "input_tokens": 139623,
+    "output_tokens": 7491,
+    "errors": 0,
+    "citations": 45,
+    "verified": 36,
+    "verification_rate": 0.8,
+    "verified_strict": 32,
+    "verification_rate_strict": 0.7111,
+    "by_status": {
+      "verified": 36,
+      "not_found": 1,
+      "wrong_passage": 8
+    },
+    "by_status_strict": {
+      "verified": 32,
+      "not_found": 5,
+      "wrong_passage": 8
+    },
+    "labels": {
+      "text_says": 36,
+      "interpretation": 12,
+      "speculation": 1
+    },
+    "replies_without_citations": 2
+  },
+  "records": [
+    {
+      "text_id": "the_bet",
+      "question": "Where should I start?",
+      "seconds": 14.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The old banker was walking up and down his study and remembering how, fifteen years before, he had given a party one autumn evening. There had been many clever men there, and there had been interesting conversations. Among other things they had talked of capital punishment."
+        }
+      ],
+      "question_back": "What did the guests at the party discuss, and how did the banker feel about their opinions? How does this set up the context for the story?",
+      "citations": [
+        {
+          "passage_id": "P1",
+          "quote": "The old banker was walking up and down his study and remembering how, fifteen years before, he had given a party one autumn evening. There had been many clever men there, and there had been interesting conversations.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What was the bet about?",
+      "seconds": 7.9,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The banker, who was younger and more nervous in those days, was suddenly carried away by excitement; he struck the table with his fist and shouted at the young man: “It’s not true! I’ll bet you two millions you wouldn’t stay in solitary confinement for five years.” If you mean that in earnest, I’ll take the bet, but I would stay not five but fifteen years."
+        }
+      ],
+      "question_back": "What was the initial bet amount and duration, and how did the young man respond to the banker's offer?",
+      "citations": [
+        {
+          "passage_id": "P4",
+          "quote": "It’s not true! I’ll bet you two millions you wouldn’t stay in solitary confinement for five years.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why did the banker make the bet?",
+      "seconds": 9.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The banker, who was younger and more nervous in those days, was suddenly carried away by excitement; he struck the table with his fist and shouted at the young man: 'It’s not true! I’ll bet you two millions you wouldn’t stay in solitary confinement for five years.'"
+        },
+        {
+          "label": "interpretation",
+          "content": "The banker's impulsive and emotional state at the time of the bet, as evidenced by his sudden outburst and the mention of it being a capricious act, suggests he was perhaps seeking a challenge or an extreme experience to break from his frivolous lifestyle."
+        }
+      ],
+      "question_back": "What might have motivated the banker to make such a wild bet in the first place, according to the text?",
+      "citations": [
+        {
+          "passage_id": "P4",
+          "quote": "I’ll bet you two millions you wouldn’t stay in solitary confinement for five years.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "How long did the lawyer agree to stay locked up?",
+      "seconds": 5.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "It was agreed that for fifteen years he should not be free to cross the threshold of the lodge, to see human beings, to hear the human voice, or to receive letters and newspapers."
+        }
+      ],
+      "question_back": "In which passage does the text specify the duration of the lawyer's solitary confinement?",
+      "citations": [
+        {
+          "passage_id": "P7",
+          "quote": "for fifteen years he should not be free to cross the threshold of the lodge, to see human beings, to hear the human voice, or to receive letters and newspapers.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What was the lawyer allowed to have in the lodge?",
+      "seconds": 8.1,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "He was allowed to have a musical instrument and books, and was allowed to write letters, to drink wine, and to smoke. By the terms of the agreement, the only relations he could have with the outer world were by a little window made purposely for that object. He might have anything he wanted--books, music, wine, and so on--in any quantity he desired by writing an order, but could only receive them through the window."
+        }
+      ],
+      "question_back": "Based on the passage, what specific items was the lawyer allowed to have in the lodge?",
+      "citations": [
+        {
+          "passage_id": "P7",
+          "quote": "He was allowed to have a musical instrument and books, and was allowed to write letters, to drink wine, and to smoke.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What did the prisoner read in his first year?",
+      "seconds": 4.9,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "In the first year the books he sent for were principally of a light character; novels with a complicated love plot, sensational and fantastic stories, and so on."
+        }
+      ],
+      "question_back": "According to the text, what type of books did the prisoner request in his first year of confinement?",
+      "citations": [
+        {
+          "passage_id": "P8",
+          "quote": "In the first year the books he sent for were principally of a light character; novels with a complicated love plot, sensational and fantastic stories, and so on.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why did he stop drinking wine?",
+      "seconds": 5.3,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "He refused wine and tobacco. Wine, he wrote, excites the desires, and desires are the worst foes of the prisoner; and besides, nothing could be more dreary than drinking good wine and seeing no one."
+        }
+      ],
+      "question_back": "What does the prisoner say about why he stopped drinking wine?",
+      "citations": [
+        {
+          "passage_id": "P8",
+          "quote": "Wine, he wrote, excites the desires, and desires are the worst foes of the prisoner; and besides, nothing could be more dreary than drinking good wine and seeing no one.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What happened in the fifth year?",
+      "seconds": 5.9,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "In the fifth year the piano was silent in the lodge, and the prisoner asked only for the classics."
+        },
+        {
+          "label": "interpretation",
+          "content": "The silence of the piano and the request for classics suggest a period of introspection and perhaps a shift in the prisoner's interests towards more serious subjects."
+        }
+      ],
+      "question_back": "What might have caused the prisoner to stop playing the piano and start asking for classics in the fifth year?",
+      "citations": [
+        {
+          "passage_id": "P8",
+          "quote": "In the fifth year the piano was silent in the lodge, and the prisoner asked only for the classics.",
+          "status": "not_found",
+          "found_in": null,
+          "status_strict": "not_found"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why did the banker fire two shots in the garden?",
+      "seconds": 3.8,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The banker ordered two shots to be fired in the garden."
+        }
+      ],
+      "question_back": "According to the story, what prompted the banker to order two shots to be fired?",
+      "citations": [
+        {
+          "passage_id": "P11",
+          "quote": "The banker ordered two shots to be fired in the garden.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why did the prisoner read the Gospel for so long?",
+      "seconds": 11.2,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "In the second half of the sixth year the prisoner began zealously studying languages, philosophy, and history. He threw himself eagerly into these studies--so much so that the banker had enough to do to get him the books he ordered. In the course of four years some six hundred volumes were procured at his request. It was during this period that the banker received the following letter from his prisoner: [11] The prisoner’s desire was fulfilled. The banker ordered two shots to be fired in the garden."
+        }
+      ],
+      "question_back": "Why did the prisoner stop reading the extensive range of books and start focusing specifically on the Gospel in the tenth year? Look closely at the text for clues.",
+      "citations": [
+        {
+          "passage_id": "P10",
+          "quote": "In the second half of the sixth year the prisoner began zealously studying languages, philosophy, and history. He threw himself eagerly into these studies--so much so that the banker had enough to do to get him the books he ordered. In the course of four years some six hundred volumes were procured at his request.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What does the image of a man swimming among the wreckage of his ship mean?",
+      "seconds": 9.2,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "There were notes in which he demanded at the same time books on chemistry, and a manual of medicine, and a novel, and some treatise on philosophy or theology. His reading suggested a man swimming in the sea among the wreckage of his ship, and trying to save his life by greedily clutching first at one spar and then at another."
+        }
+      ],
+      "question_back": "What does this image suggest about the prisoner’s state of mind during the middle years of his confinement?",
+      "citations": [
+        {
+          "passage_id": "P12",
+          "quote": "There were notes in which he demanded at the same time books on chemistry, and a manual of medicine, and a novel, and some treatise on philosophy or theology. His reading suggested a man swimming in the sea among the wreckage of his ship, and trying to save his life by greedily clutching first at one spar and then at another.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why does the banker want to kill the prisoner?",
+      "seconds": 13.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The old man thought, 'Cursed bet! muttered the old man, clutching his head in despair. 'Why didn’t the man die? He is only forty now. He will take my last penny from me, he will marry, will enjoy life, will gamble on the Exchange; while I shall look at him with envy like a beggar, and hear from him every day the same sentence: ‘I am indebted to you for the happiness of my life, let me help you!’ No, it is too much! The one means of being saved from bankruptcy and disgrace is the death of that man!'"
+        }
+      ],
+      "question_back": "What specific concerns does the banker have about the prisoner's future success and how does this relate to his desire to have the man dead?",
+      "citations": [
+        {
+          "passage_id": "P13",
+          "quote": "Cursed bet! muttered the old man, clutching his head in despair. 'Why didn’t the man die? He is only forty now. He will take my last penny from me, he will marry, will enjoy life, will gamble on the Exchange; while I shall look at him with envy like a beggar, and hear from him every day the same sentence: ‘I am indebted to you for the happiness of my life, let me help you!’ No, it is too much! The one means of being saved from bankruptcy and disgrace is the death of that man!",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "not_found"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "The banker is just greedy.",
+      "seconds": 7.1,
+      "segments": [
+        {
+          "label": "interpretation",
+          "content": "The banker's initial motivation does seem greedy, as he states, 'To me two millions are a trifle, but you are losing three or four of the best years of your life.' However, his reflections later suggest a deeper concern about honor and the consequences of his actions."
+        }
+      ],
+      "question_back": "What does the banker mean by saying the voluntary confinement is 'a great deal harder to bear than compulsory'?",
+      "citations": [
+        {
+          "passage_id": "P5",
+          "quote": "I say three or four, because you won’t stay longer. Don’t forget either, you unhappy man, that voluntary confinement is a great deal harder to bear than compulsory.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Is the prisoner wiser than everyone else at the end?",
+      "seconds": 7.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "In [P21], the prisoner declares, 'I know that I am wiser than all of you.'"
+        },
+        {
+          "label": "interpretation",
+          "content": "The statement is made in the context of the prisoner's extensive reading and reflection on literature, suggesting he believes his accumulated knowledge and experiences surpass the understanding of others."
+        }
+      ],
+      "question_back": "Based on the text, how does the prisoner justify his claim of being wiser than everyone else? Look at passage P20 for clues.",
+      "citations": [
+        {
+          "passage_id": "P21",
+          "quote": "I know that I am wiser than all of you.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What does the prisoner's letter say about books?",
+      "seconds": 12.5,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The prisoner wrote: ‘For fifteen years I have been intently studying earthly life. It is true I have not seen the earth nor men, but in your books I have drunk fragrant wine, I have sung songs, I have hunted stags and wild boars in the forests, have loved women....’"
+        },
+        {
+          "label": "interpretation",
+          "content": "The prisoner uses vivid, sensory language to describe experiences he had through books, suggesting that these experiences were vivid and impactful for him."
+        }
+      ],
+      "question_back": "What can you infer about the prisoner's experience with books from his letter?",
+      "citations": [
+        {
+          "passage_id": "P19",
+          "quote": "For fifteen years I have been intently studying earthly life. It is true I have not seen the earth nor men, but in your books I have drunk fragrant wine, I have sung songs, I have hunted stags and wild boars in the forests, have loved women....",
+          "status": "wrong_passage",
+          "found_in": "P20",
+          "status_strict": "wrong_passage"
+        },
+        {
+          "passage_id": "P19",
+          "quote": "For fifteen years I have been intently studying earthly life. It is true I have not seen the earth nor men, but in your books I have drunk fragrant wine, I have sung songs, I have hunted stags and wild boars in the forests, have loved women....",
+          "status": "wrong_passage",
+          "found_in": "P20",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why does the prisoner give up the money?",
+      "seconds": 18.3,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "To prove to you in action how I despise all that you live by, I renounce the two millions of which I once dreamed as of paradise and which now I despise. To deprive myself of the right to the money I shall go out from here five hours before the time fixed, and so break the compact...."
+        }
+      ],
+      "question_back": "What does the prisoner mean by saying he despises freedom and life, and all that is called the good things of the world? How does his statement relate to his decision to renounce the money?",
+      "citations": [
+        {
+          "passage_id": "P19",
+          "quote": "To-morrow at twelve o'clock I regain my freedom and the right to associate with other men, but before I leave this room and see the sunshine, I think it necessary to say a few words to you. With a clear conscience I tell you, as before God, who beholds me, that I despise freedom and life and health, and all that in your books is called the good things of the world.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        },
+        {
+          "passage_id": "P20",
+          "quote": "For fifteen years I have been intently studying earthly life. It is true I have not seen the earth nor men, but in your books I have drunk fragrant wine, I have sung songs, I have hunted stags and wild boars in the forests, have loved women....",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        },
+        {
+          "passage_id": "P22",
+          "quote": "To prove to you in action how I despise all that you live by, I renounce the two millions of which I once dreamed as of paradise and which now I despise. To deprive myself of the right to the money I shall go out from here five hours before the time fixed, and so break the compact....",
+          "status": "wrong_passage",
+          "found_in": "P23",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why does the banker cry after reading the letter?",
+      "seconds": 5.7,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "When the banker had read this he laid the page on the table, kissed the strange man on the head, and went out of the lodge, weeping."
+        }
+      ],
+      "question_back": "What does the banker's action of kissing the prisoner on the head before leaving the lodge suggest about his emotions?",
+      "citations": [
+        {
+          "passage_id": "P19",
+          "quote": "When the banker had read this he laid the page on the table, kissed the strange man on the head, and went out of the lodge, weeping.",
+          "status": "wrong_passage",
+          "found_in": "P23",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "Why does the banker lock the letter in the safe?",
+      "seconds": 6.1,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "To avoid arousing unnecessary talk, he took from the table the writing in which the millions were renounced, and when he got home locked it up in the fireproof safe."
+        }
+      ],
+      "question_back": "Why do you think the banker wanted to avoid unnecessary talk about the letter?",
+      "citations": [
+        {
+          "passage_id": "P24",
+          "quote": "To avoid arousing unnecessary talk, he took from the table the writing in which the millions were renounced, and when he got home locked it up in the fireproof safe.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "I think the lawyer won the bet.",
+      "seconds": 5.7,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The lawyer, after fifteen years of imprisonment, renounced the two million and left the lodge before the agreed time. The banker found out about it and locked the renunciation letter in a safe."
+        }
+      ],
+      "question_back": "What specific actions by the lawyer support your interpretation that he 'won' the bet according to the text?",
+      "citations": [
+        {
+          "passage_id": "P23",
+          "quote": "To deprive myself of the right to the money I shall go out from here five hours before the time fixed, and so break the compact....",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "the_bet",
+      "question": "What is Chekhov saying about the death penalty?",
+      "seconds": 13.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The old banker recalled a discussion fifteen years ago where his guests, including journalists and intellectuals, disapproved of the death penalty, considering it immoral and outdated. The banker disagreed, arguing that capital punishment is more humane than lifelong imprisonment, as it ends life quickly rather than slowly."
+        },
+        {
+          "label": "interpretation",
+          "content": "Chekhov presents a debate between those who disapprove of the death penalty and the banker, highlighting the ethical and humanitarian considerations each side makes. The banker's argument for the death penalty is based on the idea that it is quicker and thus potentially more humane."
+        }
+      ],
+      "question_back": "What arguments do the guests and the banker make against and for the death penalty, respectively? How does Chekhov present these arguments?",
+      "citations": [
+        {
+          "passage_id": "P2",
+          "quote": "I don’t agree with you,",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        },
+        {
+          "passage_id": "P2",
+          "quote": "I have not tried either the death penalty or imprisonment for life, but if one may judge _a priori_, the death penalty is more moral and more humane than imprisonment for life. Capital punishment kills a man at once, but lifelong imprisonment kills him slowly. Which executioner is the more humane, he who kills you in a few minutes or he who drags the life out of you in the course of many years?",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Where should I start?",
+      "seconds": 6.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Let's start with the beginning. Della has only $1.87 to buy a present for Jim, her husband. The text describes her savings and expenses. [P4] "
+        }
+      ],
+      "question_back": "What does Della do with her pennies, and how does she feel about it?",
+      "citations": [
+        {
+          "passage_id": "P4",
+          "quote": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied.",
+          "status": "wrong_passage",
+          "found_in": "P1",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "How much money does Della have?",
+      "seconds": 4.5,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies."
+        }
+      ],
+      "question_back": "According to the text, how much money does Della have, and what is the breakdown of her savings?",
+      "citations": [
+        {
+          "passage_id": "P1",
+          "quote": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Why does Della cry at the start?",
+      "seconds": 10.2,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "There was clearly nothing to do but flop down on the shabby little couch and howl. So Della did it. Which instigates the moral reflection that life is made up of sobs, sniffles, and smiles, with sniffles predominating."
+        },
+        {
+          "label": "interpretation",
+          "content": "Della cries because she is heartbroken about not being able to afford a Christmas gift for Jim, which reflects the financial struggles they face."
+        }
+      ],
+      "question_back": "What does Della do after she realizes she cannot buy Jim a gift, and how does this reflect her feelings?",
+      "citations": [
+        {
+          "passage_id": "P2",
+          "quote": "There was clearly nothing to do but flop down on the shabby little couch and howl. So Della did it.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        },
+        {
+          "passage_id": "P4",
+          "quote": "Only $1.87 to buy a present for Jim. Her Jim. Many a happy hour she had spent planning for something nice for him.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What does the description of the flat tell us?",
+      "seconds": 6.1,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The flat is described as 'furnished at $8 per week' and 'did not exactly beggar description, but it certainly had that word on the lookout for the mendicancy squad.' This suggests it is a modest, inexpensive apartment with some basic furnishings but is not in a state of extreme poverty."
+        }
+      ],
+      "question_back": "How does the author use the description of the flat to set the tone for the story?",
+      "citations": [
+        {
+          "passage_id": "P2",
+          "quote": "A furnished flat at $8 per week. It did not exactly beggar description, but it certainly had that word on the lookout for the mendicancy squad.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What are the two things the couple are proud of?",
+      "seconds": 4.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The two possessions of the James Dillingham Youngs in which they both took a mighty pride were Jim’s gold watch that had been his father’s and his grandfather’s, and Della’s hair."
+        }
+      ],
+      "question_back": "How does the text describe Della’s pride in her hair?",
+      "citations": [
+        {
+          "passage_id": "P6",
+          "quote": "One was Jim’s gold watch that had been his father’s and his grandfather’s. The other was Della’s hair.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Why does the narrator mention the Queen of Sheba and King Solomon?",
+      "seconds": 11.7,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "In the text, the narrator mentions the Queen of Sheba and King Solomon to compare Della's hair to a valuable resource that might have been envied by royalty. Specifically, the text states: 'Had the queen of Sheba lived in the flat across the airshaft, Della would have let her hair hang out the window some day to dry just to depreciate Her Majesty's jewels and gifts. Had King Solomon been the janitor, with all his treasures piled up in the basement, Jim would have pulled out his watch every time he passed, just to see him pluck at his beard from envy.' This comparison emphasizes the value and length of Della's hair."
+        }
+      ],
+      "question_back": "Notice how the narrator uses the Queen of Sheba and King Solomon to emphasize the value of Della's hair. How does this comparison highlight the significance of her sacrifice?",
+      "citations": [
+        {
+          "passage_id": "P6",
+          "quote": "Had the queen of Sheba lived in the flat across the airshaft, Della would have let her hair hang out the window some day to dry just to depreciate Her Majesty's jewels and gifts. Had King Solomon been the janitor, with all his treasures piled up in the basement, Jim would have pulled out his watch every time he passed, just to see him pluck at his beard from envy.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "How much did Della get for her hair?",
+      "seconds": 5.3,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "“Twenty dollars,” said Madame, lifting the mass with a practised hand."
+        }
+      ],
+      "question_back": "According to the text, how much did Della sell her hair for, and where in the story is this stated?",
+      "citations": [
+        {
+          "passage_id": "P8",
+          "quote": "Twenty dollars,",
+          "status": "wrong_passage",
+          "found_in": "P4",
+          "status_strict": "wrong_passage"
+        },
+        {
+          "passage_id": "P8",
+          "quote": "said Madame, lifting the mass with a practised hand.",
+          "status": "wrong_passage",
+          "found_in": "P9",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What does Della buy for Jim?",
+      "seconds": 12.2,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Jim drew a package from his overcoat pocket and threw it upon the table. 'Don't make any mistake, Dell,' he said, 'about me. I don’t think there’s anything in the way of a haircut or a shave or a shampoo that could make me like my girl any less. But if you’ll unwrap that package you may see why you had me going a while at first.' White fingers and nimble tore at the string and paper. And then an ecstatic scream of joy; and then, alas! a quick feminine change to hysterical tears and wails, necessitating the immediate employment of all the comforting powers of the lord of the flat."
+        }
+      ],
+      "question_back": "What does Della find inside the package Jim has given her? Look for clues in the text.",
+      "citations": [
+        {
+          "passage_id": "P16",
+          "quote": "Jim drew a package from his overcoat pocket and threw it upon the table. 'Don't make any mistake, Dell,' he said, 'about me. I don’t think there’s anything in the way of a haircut or a shave or a shampoo that could make me like my girl any less. But if you’ll unwrap that package you may see why you had me going a while at first.'",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "not_found"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Why does Della pray before Jim comes in?",
+      "seconds": 5.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "She had a habit of saying a little silent prayer about the simplest everyday things, and now she whispered: 'Please God, make him think I am still pretty.' (P11)"
+        }
+      ],
+      "question_back": "What does Della pray for specifically, and why might this prayer be significant in the context of the story?",
+      "citations": [
+        {
+          "passage_id": "P11",
+          "quote": "She had a habit of saying a little silent prayer about the simplest everyday things, and now she whispered: 'Please God, make him think I am still pretty.'",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "not_found"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "How does Jim react when he sees her hair?",
+      "seconds": 11.3,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Jim stopped inside the door, as immovable as a setter at the scent of quail. His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her. It was not anger, nor surprise, nor disapproval, nor horror, nor any of the sentiments that she had been prepared for. He simply stared at her fixedly with that peculiar expression on his face."
+        },
+        {
+          "label": "interpretation",
+          "content": "Jim's expression is one of intense contemplation or perhaps a mix of emotions that Della cannot immediately decipher."
+        },
+        {
+          "label": "speculation",
+          "content": "This could indicate that Jim is experiencing a mix of feelings, including surprise, love, and perhaps a moment of deep emotion due to Della's sacrifice."
+        }
+      ],
+      "question_back": "What does Jim's fixed stare suggest about his emotional state upon seeing Della's hair? Look for the passage that describes his reaction.",
+      "citations": [
+        {
+          "passage_id": "P12",
+          "quote": "Jim stopped inside the door, as immovable as a setter at the scent of quail. His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Della is vain.",
+      "seconds": 7.4,
+      "segments": [
+        {
+          "label": "interpretation",
+          "content": "Della is vain because she spends a significant amount of time and effort maintaining her appearance, as evidenced by her hair, which is described as 'beautiful' and 'ripping about her rippling and shining like a cascade of brown waters' (P5). Her concern for her hair's value and beauty, as well as her desire to make it 'garner' (P4), suggests a vanity about her looks."
+        }
+      ],
+      "question_back": "How does Della’s description of her hair planning and the value she places on it support the claim that she is vain?",
+      "citations": [
+        {
+          "passage_id": "P4",
+          "quote": "Many a happy hour she had spent planning for something nice for him. Something fine and rare and sterling—something just a little bit near to being worthy of the honor of being owned by Jim.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What did Jim buy for Della?",
+      "seconds": 4.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Jim bought Della a set of combs, side and back, that she had been longing for but had not expected to acquire."
+        }
+      ],
+      "question_back": "Where in the text does it mention what Jim bought for Della, and how does this relate to her sacrifice?",
+      "citations": [
+        {
+          "passage_id": "P17",
+          "quote": "For there lay The Combs—the set of combs, side and back, that Della had worshipped long in a Broadway window.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Why does Jim smile at the end instead of being upset?",
+      "seconds": 11.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Jim tumbled down on the couch and put his hands under the back of his head and smiled. “Dell,” said he, “let’s put our Christmas presents away and keep ’em a while. They’re too nice to use just at present. I sold the watch to get the money to buy your combs. And now suppose you put the chops on.” P19."
+        },
+        {
+          "label": "interpretation",
+          "content": "Jim's smile indicates a deep understanding and appreciation of Della's sacrifice. He is not upset because he values her gesture more than anything, recognizing the true spirit of giving. His words show that he is willing to make sacrifices in return, symbolizing their unwavering love for each other."
+        }
+      ],
+      "question_back": "What does Jim mean when he suggests they ‘put our Christmas presents away and keep ’em a while’? How does this relate to the theme of the story?",
+      "citations": [
+        {
+          "passage_id": "P19",
+          "quote": "“Dell,” said he, “let’s put our Christmas presents away and keep ’em a while. They’re too nice to use just at present. I sold the watch to get the money to buy your combs. And now suppose you put the chops on.”",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Why does the narrator call them foolish children?",
+      "seconds": 5.4,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "They were the wisest. Of all who give and receive gifts, such as they are wisest. Everywhere they are wisest."
+        }
+      ],
+      "question_back": "What does the narrator mean by calling them the wisest despite their actions being described as foolish?",
+      "citations": [
+        {
+          "passage_id": "P20",
+          "quote": "Of all who give gifts these two were the wisest. Of all who give and receive gifts, such as they are wisest. Everywhere they are wisest.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Are they really the wisest, or is the narrator joking?",
+      "seconds": 2.1,
+      "segments": [],
+      "question_back": "Consider passage [P19] where Jim suggests they put away their gifts for a while. What does this suggest about their actions and motivations?",
+      "citations": []
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What does the narrator mean by sobs, sniffles and smiles?",
+      "seconds": 3.2,
+      "segments": [],
+      "question_back": "In passage [P2], the narrator mentions that life is made up of 'sobs, sniffles, and smiles, with sniffles predominating.' What do you think the narrator means by 'sobs,' 'sniffles,' and 'smiles' in this context?",
+      "citations": []
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Jim is angry with Della.",
+      "seconds": 9.9,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "Jim stopped inside the door, as immovable as a setter at the scent of quail. His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her. It was not anger, nor surprise, nor disapproval, nor horror, nor any of the sentiments that she had been prepared for. He simply stared at her fixedly with that peculiar expression on his face."
+        }
+      ],
+      "question_back": "What expression did Jim have when he first saw Della, and how did it make her feel? What other emotions did Della expect him to have, and why do you think she was surprised?",
+      "citations": [
+        {
+          "passage_id": "P12",
+          "quote": "Jim stopped inside the door, as immovable as a setter at the scent of quail. His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "What is the 'dark assertion' the narrator says will be illuminated later?",
+      "seconds": 6.6,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "This dark assertion will be illuminated later on."
+        },
+        {
+          "label": "interpretation",
+          "content": "The narrator hints that there is a deeper, more meaningful aspect to the gifts beyond their material value, suggesting that giving and receiving are more significant than what can be seen or measured."
+        }
+      ],
+      "question_back": "What does the narrator mean by saying the 'dark assertion' will be 'illuminated later on'? Look for clues in the story about the true value of the gifts they exchanged.",
+      "citations": [
+        {
+          "passage_id": "P15",
+          "quote": "This dark assertion will be illuminated later on.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Who were the magi?",
+      "seconds": 5.1,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "The magi were wise men—wonderfully wise men—who brought gifts to the Babe in the manger. They invented the art of giving Christmas presents."
+        }
+      ],
+      "question_back": "What specific gifts did the magi bring to the Babe according to the text?",
+      "citations": [
+        {
+          "passage_id": "P15",
+          "quote": "The magi, as you know, were wise men—wonderfully wise men—who brought gifts to the Babe in the manger. They invented the art of giving Christmas presents.",
+          "status": "wrong_passage",
+          "found_in": "P20",
+          "status_strict": "wrong_passage"
+        }
+      ]
+    },
+    {
+      "text_id": "gift_of_the_magi",
+      "question": "Is this a happy or a sad ending?",
+      "seconds": 12.5,
+      "segments": [
+        {
+          "label": "text_says",
+          "content": "At the end, Jim and Della realize the wisdom of their sacrifices and decide to keep their gifts for another time."
+        },
+        {
+          "label": "interpretation",
+          "content": "The ending suggests a bittersweet satisfaction, as the couple finds a way to cherish their gifts without using them, acknowledging the depth of their love and sacrifice."
+        }
+      ],
+      "question_back": "What does their decision to keep the gifts for another time reveal about their feelings towards each other and the gifts?",
+      "citations": [
+        {
+          "passage_id": "P19",
+          "quote": "‘Isn’t it a dandy, Jim? I hunted all over town to find it. You’ll have to look at the time a hundred times a day now. Give me your watch. I want to see how it looks on it.’ Instead of obeying, Jim tumbled down on the couch and put his hands under the back of his head and smiled.",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "not_found"
+        },
+        {
+          "passage_id": "P19",
+          "quote": "‘Isn’t it a dandy, Jim? I hunted all over town to find it. You’ll have to look at the time a hundred times a day now. Give me your watch. I want to see how it looks on it.’",
+          "status": "verified",
+          "found_in": null,
+          "status_strict": "verified"
+        }
+      ]
+    }
+  ]
+}

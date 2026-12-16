@@ -1,5 +1,8 @@
 # Study protocol (Phase 1)
 
+On the day, use [RUN_SHEET.md](RUN_SHEET.md): consent script, per-participant links, checklist.
+Quizzes: [The Bet](quiz_the_bet.md), [The Gift of the Magi](quiz_gift_of_the_magi.md). Scoring: [answer_key.md](answer_key.md).
+
 Within-subjects: every participant uses both modes, one per story, ~15 minutes each.
 Order of mode and story is counterbalanced across four schedules.
 
@@ -27,7 +30,7 @@ Don't tell participants which mode is the "real" one; call them version 1 and ve
 ## After each session
 
 1. Quiz (5 questions, paper or form): 3 factual, 2 that ask whether a statement is something the
-   text says or an interpretation. *Still to write: one quiz per story.*
+   text says or an interpretation. See the quiz files.
 2. Engagement, 1–5.
 3. "What did the tool help you notice, if anything?"
 
