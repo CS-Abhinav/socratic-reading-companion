@@ -311,7 +311,8 @@ if right is not None:
             st.info(limit_message)
         prompt = st.chat_input(placeholder, disabled=bool(limit_message))
         if not study:
-            st.caption("This demo doesn't store your conversation. Replies are written by Claude, an AI, "
+            writer = "Claude, an AI" if llm.BACKEND == "claude" else f"an AI model ({llm.MODEL}, run locally)"
+            st.caption(f"This demo doesn't store your conversation. Replies are written by {writer}, "
                        "and every quote is checked against the text.")
 
         if study and st.button("End session"):

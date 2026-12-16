@@ -13,8 +13,17 @@ that readers (and language models) often blur:
 **Research question:** does a companion that asks guiding questions and grounds every claim in the
 text make people read more closely than a plain question-answering chatbot?
 
-> Status: Phase 1 built; study sessions 10–11 Dec. Reader features below are live in the public view;
-> the study view is frozen (see "Two views").
+> Status: Phase 1 built; scripted citation check done on a local model; user study not run yet.
+> Reader features below are live in the public view; the study view is frozen (see "Two views").
+
+The same question in both modes, answered by Qwen 2.5 7B running locally (real replies, not edited):
+
+| Companion mode | Baseline mode (study view) |
+|---|---|
+| ![Companion mode: a "text says" segment with a verified quote from P23, and an "interpretation" segment whose quote is flagged as found in P21, not the cited P20; ends with a question back to the reader](docs/screenshots/companion-mode-qwen-local.png) | ![Baseline mode: a plain answer with no labels, citations or question](docs/screenshots/baseline-mode-qwen-local.png) |
+
+In the companion reply, 1 of 2 citations verified: the second quote is real but sits in P21, not
+the P20 it names, and the app says so instead of hiding it.
 
 ## What a reader can do
 
