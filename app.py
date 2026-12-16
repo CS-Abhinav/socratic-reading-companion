@@ -286,7 +286,7 @@ if right is not None:
                     elif payload.segments is None:
                         st.markdown(payload.raw)
                     else:
-                        st.markdown(ui.reply_html(payload, checks), unsafe_allow_html=True)
+                        st.markdown(ui.reply_html(payload, checks, links=not study), unsafe_allow_html=True)
 
         if state.ended:
             st.success("Session saved. Thank you!")

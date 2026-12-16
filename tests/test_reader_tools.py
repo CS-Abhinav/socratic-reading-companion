@@ -3,12 +3,12 @@ import zipfile
 
 import pytest
 
-from reader import sources
-from reader.llm import parse_companion
+from reader import sources, ui
+from reader.llm import Citation, Reply, Segment, parse_companion
 from reader.notebook import Mark, build_markdown
 from reader.texts import Passage, load_builtin
 from reader.ui import passage_html
-from reader.verify import locate
+from reader.verify import check_citation, locate
 
 # ---------------------------------------------------------------- locate
 
@@ -107,3 +107,15 @@ def test_notebook_markdown():
     assert md.index("(P1)") < md.index("(P2)")  # marks in reading order
     assert "**Context.** Written in 1905." in md
     assert "*Why pennies?*" in md
+
+
+def test_reply_citations_link_to_passages_only_when_asked():
+    text = load_builtin("the_bet")
+    real = " ".join(text.passages[1].text.split()[:6])  # a real quote from P2
+    reply = Reply(raw="", segments=[Segment("text_says", "c", [Citation("P2", real), Citation("P5", real)])])
+    checks = [check_citation(text, c.passage_id, c.quote) for c in reply.citations]
+
+    linked = ui.reply_html(reply, checks, links=True)
+    assert 'href="#P2"' in linked  # verified: links to the cited passage
+    assert linked.count('href="#P2"') == 2  # wrong passage: "found in P2" links to where it really is
+    assert "href" not in ui.reply_html(reply, checks)  # study view: no links

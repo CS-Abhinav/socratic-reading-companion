@@ -65,6 +65,9 @@ p.app-sub { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
 .cite { display: block; margin: .35rem 0 0 .2rem; padding-left: .7rem; border-left: 2px solid var(--rule);
   font-family: "Iowan Old Style", Charter, Georgia, serif; font-size: .93rem; color: #3b3832; }
 .cite .ref { font: 600 .7rem ui-monospace, Menlo, monospace; color: var(--says); margin-right: .35rem; }
+.cite a, .cite a:visited { color: inherit; text-decoration: underline dotted; }
+.passage { scroll-margin-top: 4rem; }
+.passage:target { background: #fde9a8; transition: background .4s; }
 .cite.fail { border-left-color: var(--bad); }
 .cite.fail .ref { color: var(--bad); }
 .cite .why { font: .72rem system-ui, sans-serif; color: var(--bad); margin-left: .3rem; }
@@ -110,8 +113,17 @@ def passage_html(p: Passage, cited: bool = False, marks: list[Mark] | None = Non
     return f'<div class="{cls}" id="{p.id}"><div class="pid">{p.id}</div><div class="pt">{paras}</div></div>'
 
 
-def reply_html(reply: Reply, checks) -> str:
-    """A companion reply: labelled segments, their quotes with ✓/✗, the question."""
+def _link(passage_id: str, label: str, links: bool) -> str:
+    """`label` as a link that scrolls the reading pane to the passage (passages have id="P7")."""
+    if not links:
+        return label
+    return f'<a href="#{html.escape(passage_id.strip().upper())}" target="_self">{label}</a>'
+
+
+def reply_html(reply: Reply, checks, links: bool = False) -> str:
+    """A companion reply: labelled segments, their quotes with ✓/✗, the question.
+    links=True makes each passage ID a link to that passage (reader view only;
+    the study view stays as participants saw it)."""
     out, i = [], 0
     for seg in reply.segments or []:
         parts = [f'<div class="seg"><span class="chip {seg.label}">{LABEL_NAMES.get(seg.label, seg.label)}</span>'
@@ -119,12 +131,18 @@ def reply_html(reply: Reply, checks) -> str:
         for c in seg.citations:
             r = checks[i]
             i += 1
-            ref, quote = html.escape(c.passage_id), html.escape(c.quote)
+            quote = html.escape(c.quote)
             if r.ok:
-                parts.append(f'<span class="cite"><span class="ref">{ref} ✓</span>“{quote}”</span>')
+                ref = _link(c.passage_id, f"{html.escape(c.passage_id)} ✓", links)
+                parts.append(f'<span class="cite"><span class="ref">{ref}</span>“{quote}”</span>')
             else:
+                ref = html.escape(c.passage_id) + " ✗"
+                if r.status == "not_found":
+                    ref = _link(c.passage_id, ref, links)
                 why = FAIL_REASON[r.status].format(found_in=r.found_in)
-                parts.append(f'<span class="cite fail"><span class="ref">{ref} ✗</span>'
+                if r.found_in:  # wrong passage: link to where the quote really is
+                    why = _link(r.found_in, why, links)
+                parts.append(f'<span class="cite fail"><span class="ref">{ref}</span>'
                              f'“{quote}”<span class="why">{why}</span></span>')
         parts.append("</div>")
         out.append("".join(parts))

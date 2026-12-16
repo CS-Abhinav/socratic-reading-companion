@@ -31,6 +31,8 @@ the P20 it names, and the app says so instead of hiding it.
   book by number (up to 30,000 words; for a novel, one chapter at a time).
 - **Talk with Marginalia.** It asks rather than tells, quotes the page for every claim, and labels each
   statement *Text says*, *Interpretation*, *Context* (an outside fact) or *Speculation*.
+- **Follow a citation.** Click a passage number in a reply to jump to that passage. If a quote sits in a
+  different passage than the one cited, "found in P21" links to where it really is.
 - **Mark the text.** Each passage has a quiet ⋯ menu: paste words from it to **highlight**, **underline**,
   or **ask** about them. Asking attaches the quote and passage number to your next message.
 - **Check my reading.** Write a claim ("Jim is the more selfless of the two"). Marginalia says what kind of
@@ -210,4 +212,5 @@ The same check on Claude has not been run.
 
 ## Roadmap
 
-Public deploy with rate limits; PDF upload; click a citation to jump to its passage.
+Public deploy (rate limits are built; it needs an API key with credit, since a local model can't
+run on Streamlit Community Cloud); the same citation check on Claude; the user study; PDF upload.
